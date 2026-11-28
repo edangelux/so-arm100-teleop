@@ -94,6 +94,7 @@ export class Escena {
     const rejilla = new THREE.PolarGridHelper(0.6, 12, 6, 96, 0x4a3a80, 0x362d59);
     rejilla.position.y = 0.001;
     this.escena.add(suelo, aro, rejilla);
+    this.suelo = [suelo, aro, rejilla];     // la estación de soldadura los oculta: pone su propia mesa
   }
 
   _material(fantasma, archivo) {

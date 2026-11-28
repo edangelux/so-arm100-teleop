@@ -23,6 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from estudio import aprendizaje                   # noqa: E402
 from estudio import entorno as ent               # noqa: E402
 from estudio import puente_ros                    # noqa: E402
 from estudio.camwin import URL_VIDEO, camara as camwin  # noqa: E402
@@ -297,6 +298,17 @@ class Manejador(BaseHTTPRequestHandler):
             return self._eventos()
         if p == '/api/programas':
             return self._json(programas())
+        if p == '/api/aprendizaje':
+            return self._json(aprendizaje.resumen())
+        if p in ('/api/aprendizaje/campo.json', '/api/aprendizaje/campo.bin'):
+            # Fotos de la operación para reentrenar la red (ia/entrenar.mjs las baja de aquí).
+            return self._archivo(aprendizaje.DATOS / p.rsplit('/', 1)[1], aprendizaje.DATOS)
+        if p.startswith('/api/aprendizaje/'):
+            try:
+                datos = aprendizaje.leer(p[len('/api/aprendizaje/'):])
+            except RuntimeError as e:
+                return self._json({'error': str(e)}, 400)
+            return self._json({'datos': datos})
         if p.startswith('/api/programas/'):
             try:
                 ruta = ruta_programa(p[len('/api/programas/'):])
@@ -436,6 +448,10 @@ class Manejador(BaseHTTPRequestHandler):
                 if ruta.is_file():
                     ruta.unlink()
                 return self._json({'ok': True})
+            if p == '/api/aprendizaje/guardar':
+                return self._json(aprendizaje.guardar(d.get('clave', ''), d.get('datos')))
+            if p == '/api/aprendizaje/muestra':
+                return self._json(aprendizaje.agregar_muestra(d))
             if p == '/api/tarea':
                 return self._json(accion_tarea(d))
             if p == '/api/tarea/detener':

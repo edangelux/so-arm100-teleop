@@ -7,12 +7,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "lint": "eslint app/web/js pruebas/js e2e",
+    "lint": "eslint app/web/js pruebas/js e2e ia mujoco",
     "knip": "knip",
     "duplicados": "jscpd",
     "test": "node --test \"pruebas/js/*.test.js\"",
     "e2e": "playwright test",
     "mutacion": "stryker run",
+    "ia": "node ia/entrenar.mjs",
     "calidad": "npm run lint && npm run knip && npm run duplicados && npm test"
   },
   "devDependencies": {

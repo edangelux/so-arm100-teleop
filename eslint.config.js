@@ -18,7 +18,7 @@ export default [
     },
   },
   {
-    files: ['pruebas/js/**/*.js', 'e2e/**/*.js', '*.config.js', '*.config.mjs'],
+    files: ['pruebas/js/**/*.js', 'e2e/**/*.js', 'ia/**/*.mjs', 'mujoco/**/*.mjs', '*.config.js', '*.config.mjs'],
     languageOptions: { ecmaVersion: 2024, sourceType: 'module', globals: { ...globals.node, ...globals.browser } },
   },
 ];
