@@ -1,0 +1,23 @@
+# Dependencias de Python para la estación (IA, MuJoCo) y para las pruebas, en cualquier computadora.
+#
+#     python -m venv .venv-estacion
+#     .venv-estacion\Scripts\activate          (Windows)   ·   source .venv-estacion/bin/activate   (Linux/macOS)
+#     pip install -r requirements-estacion.txt
+#
+# NO es el de la teleoperación (requirements.txt): ese fija NumPy 1.x y MediaPipe 0.10.21 para ROS 2 en
+# Ubuntu 22.04 y se instala con scripts/03_vision_python.sh. No los mezcles en el mismo entorno.
+# El servidor de la app (app/servidor.py) sólo usa la biblioteca estándar: no necesita nada de esto.
+#
+# Probado con Python 3.10 (WSL) y 3.14 (Windows): NumPy 2.5, Matplotlib 3.11, MuJoCo 4.0.1.
+
+# Red convolucional (ia/cnn.py) y figuras (ia/graficar.py)
+numpy>=1.26
+matplotlib>=3.8
+
+# Simulación física (mujoco/estacion.py)
+mujoco>=3.2
+pillow
+
+# Pruebas y estilo del código Python (pytest pruebas/py · ruff check app pruebas/py ia mujoco)
+pytest
+ruff

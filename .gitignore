@@ -62,3 +62,11 @@ showreel/*
 !showreel/videos/*.mp4
 !showreel/musica/
 !showreel/imagenes/
+
+# Conjunto de datos de la red convolucional (se regenera con ia/generar_datos.mjs; ~120 MB)
+ia/datos/
+# Lo que la IA de la estación aprende al operar (app/estudio/aprendizaje.py)
+ia/memoria/
+ia/*.log
+# Posturas generadas para MuJoCo (node mujoco/posturas.mjs)
+mujoco/posturas.json

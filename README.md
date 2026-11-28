@@ -302,6 +302,8 @@ Después de instalar, basta escribir **`teleop`**, o abrir el icono **SO-ARM100 
 | 19 | [**Programar**](docs/19-programar.md) | Programación tipo robot industrial: MoveJ, MoveL, MoveC, pinza, señales, bucles, celda virtual, ejemplos y retos |
 | 20 | [**Protecciones del brazo físico**](docs/20-protecciones-del-brazo.md) | Limitador de saltos, comprobación de fuente y servos, centrado suave y reglas de encendido |
 | 21 | [**Mapa del repositorio**](docs/21-mapa-del-repositorio.md) | Grafo de conocimiento del código: zonas, dependencias, puentes críticos y el grafo interactivo |
+| 22 | [**Estación de marcado y soldadura**](docs/22-estacion-soldadura.md) | Estación autónoma en el gemelo digital: banda, sensores S1–S4, cámaras, efectores, RAPID, Arduino, IA (red convolucional, proceso gaussiano y memoria), SolidWorks y MuJoCo |
+| 23 | [**Para el equipo: instalar y probar**](docs/23-equipo-instalar-y-probar.md) | Instalar en Windows, Linux o macOS sin el robot, abrir la estación, correr las pruebas, entrenar la IA y adaptar las medidas al equipo propio |
 | — | [**Video del proyecto**](showreel/README.md) | El video de presentación (5:15), el teaser de 60 s en horizontal y vertical, la música original, la miniatura, el QR del repositorio y los recursos multimedia que se usaron |
 | — | [**Modelo cinemático completo**](analisis/cinematica/ANALISIS_CINEMATICO.md) | Tabla D-H, cinemática directa e inversa, jacobiano, singularidades, verificación cruzada |
 | — | [**Documentos entregados**](docs/entregables/README.md) | Documento técnico, formulación y evaluación, y las dos presentaciones |
@@ -439,7 +441,7 @@ El repositorio se revisa solo en cada push (GitHub Actions, `.github/workflows/c
 | ¿Las pruebas detectan errores? (mutación, semanal) | StrykerJS (`stryker.config.mjs`) | `npm run mutacion` |
 | Dependencias vulnerables | `npm audit`, `pip-audit`, Dependabot | — |
 
-La primera vez: `npm ci`, `npx playwright install --with-deps chromium` y `pip install ruff pytest`. Ninguna de estas herramientas hace falta para usar la aplicación.
+La primera vez: `npm ci`, `npx playwright install --with-deps chromium` y `pip install ruff pytest`. Ninguna de estas herramientas hace falta para usar la aplicación. Para la IA y MuJoCo de la estación: `pip install -r requirements-estacion.txt`, en un entorno aparte del de la teleoperación (ver [docs/23](docs/23-equipo-instalar-y-probar.md)).
 
 ## Autores
 
