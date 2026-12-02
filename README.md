@@ -8,6 +8,8 @@ Todo se maneja desde **SO-ARM100 Estudio**, una aplicación con botones y el bra
 
 > Proyecto de la asignatura Análisis y Diseño de Sistemas Mecatrónicos — Ingeniería Mecatrónica, Universidad Tecnológica La Salle (ULSA), León, Nicaragua, 2026.
 
+> **¿Eres del equipo y es tu primera vez?** Empieza por la **[guía del equipo (docs/23)](docs/23-equipo-instalar-y-probar.md)**: explica paso a paso cómo tener todo en tu computadora. Con la **ruta rápida** (solo Python, en Windows, Mac o Linux, sin el robot) abres en 15 minutos la plataforma, el robot virtual y la estación con IA. Con la **ruta completa** (Ubuntu 22.04 o WSL2) sumas la teleoperación con la cámara, Gazebo, MoveIt y el brazo real.
+
 ![SO-ARM100 Estudio](docs/img/estudio_7_programar.png)
 
 ---
@@ -303,7 +305,7 @@ Después de instalar, basta escribir **`teleop`**, o abrir el icono **SO-ARM100 
 | 20 | [**Protecciones del brazo físico**](docs/20-protecciones-del-brazo.md) | Limitador de saltos, comprobación de fuente y servos, centrado suave y reglas de encendido |
 | 21 | [**Mapa del repositorio**](docs/21-mapa-del-repositorio.md) | Grafo de conocimiento del código: zonas, dependencias, puentes críticos y el grafo interactivo |
 | 22 | [**Estación de marcado y soldadura**](docs/22-estacion-soldadura.md) | Estación autónoma en el gemelo digital: banda, sensores S1–S4, cámaras, efectores, RAPID, Arduino, IA (red convolucional, proceso gaussiano y memoria), SolidWorks y MuJoCo |
-| 23 | [**Para el equipo: instalar y probar**](docs/23-equipo-instalar-y-probar.md) | Instalar en Windows, Linux o macOS sin el robot, abrir la estación, correr las pruebas, entrenar la IA y adaptar las medidas al equipo propio |
+| 23 | [**Guía del equipo: tener todo el SO-ARM100**](docs/23-equipo-instalar-y-probar.md) | Paso a paso para tener todo en tu computadora: ruta rápida sin robot (plataforma, robot virtual y estación con IA) y ruta completa (Ubuntu, teleoperación, Gazebo y brazo real); pruebas, entrenar la IA y adaptar las medidas al equipo propio |
 | — | [**Video del proyecto**](showreel/README.md) | El video de presentación (5:15), el teaser de 60 s en horizontal y vertical, la música original, la miniatura, el QR del repositorio y los recursos multimedia que se usaron |
 | — | [**Modelo cinemático completo**](analisis/cinematica/ANALISIS_CINEMATICO.md) | Tabla D-H, cinemática directa e inversa, jacobiano, singularidades, verificación cruzada |
 | — | [**Documentos entregados**](docs/entregables/README.md) | Documento técnico, formulación y evaluación, y las dos presentaciones |
