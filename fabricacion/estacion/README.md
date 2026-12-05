@@ -13,7 +13,7 @@ del repositorio.
 | Carpeta | Contenido |
 |---|---|
 | `imprimir/` | STL en milímetros: piezas de la estación; `ef_mar_v3/`, `soportes/` y `anteriores/` |
-| `step/` | El acople ACR-J5 en STEP, para Fusion, FreeCAD u Onshape |
+| `step/` | En STEP, para Fusion, FreeCAD u Onshape: la estación completa (`Estacion_marcado_completa.step`, 16,5 MB: mesa, MDF, banda, sensores, servos, soportes, rampa, cajas, robot con el soporte Sharpie) y el acople ACR-J5 |
 | `planos/` | Plano general y planos F01–F15 de las piezas hechas a mano; vistas de la estación en PNG |
 | `acople_cr/` | Parámetros, masas y comprobaciones del ACR-J5 (`acople_cr.json`) y dos imágenes |
 | `piezas_estacion.json` | Lista de piezas: compradas (C01–C16) y fabricadas (F01–F15) |
@@ -98,6 +98,7 @@ Quedan como registro; no hacen falta para armar la estación. `imprimir/anterior
 | `EF-PIN_v0.stl` | Efector de pintura |
 | `Separador_Sharpie_corregido.stl` | Separador de la variante «Sharpie corregido» (agujeros girados 45°), que quedó sólo como comparación |
 | `cupon_interfaz_mordaza.stl` | Cupón para probar el ajuste en las orejas de la mordaza antes de imprimir un efector |
+| `estacion_impresa/` | Dedo del tope, palanca del sujetador, rampa de salida y compuerta del desviador en versión impresa. La estación actual los hace a mano (planos F07, F09, F10 y F11) |
 | `descartadas/` | Cuna y base de la webcam con bisagra, y pinza del endoscopio. Se descartaron (la cámara quedaba sin dónde fijarse; el endoscopio se cambió por la webcam) |
 
 **Todos los STL de efectores** (EF-MAR, EF-SOL, EF-PIN, cupón) están en el sistema de la pinza o de la pieza:
