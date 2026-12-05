@@ -59,6 +59,7 @@ export class Proceso {
     this.busqueda = null;
     this.lecturas = [];
     this.historial = [];
+    this.alPlacaLista = null;
     this.oyentes = {};
   }
 
@@ -298,6 +299,7 @@ export class Proceso {
         this.luces('verde');
       }
       ok = uniones.every((u) => placa.inspeccion[u.k].clase === 0);
+      if (this.alPlacaLista) await this.alPlacaLista(placa, uniones, ok);
     }
     // 6. Descarga: se abre el sujetador, sube el tope y el desviador elige la caja.
     m.sujetar(false);

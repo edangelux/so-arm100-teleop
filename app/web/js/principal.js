@@ -165,13 +165,16 @@ class Aplicacion {
   }
 
   mostrar(id) {
+    const anterior = this.actual;
+    const nuevo = SECCIONES.find((s) => s.id === id);
+    if (!nuevo || nuevo === anterior) return;
+    anterior?.alOcultar?.(this);
     for (const s of SECCIONES) {
-      const activa = s.id === id;
-      if (this.actual === s && !activa) s.alOcultar?.(this);
-      s.nodo.classList.toggle('oculto', !activa);
-      this.botones[s.id].classList.toggle('activo', activa);
-      if (activa && this.actual !== s) { this.actual = s; s.alMostrar?.(this); }
+      s.nodo.classList.toggle('oculto', s !== nuevo);
+      this.botones[s.id].classList.toggle('activo', s === nuevo);
     }
+    this.actual = nuevo;
+    nuevo.alMostrar?.(this);
     history.replaceState(null, '', `#${id}`);
   }
 
