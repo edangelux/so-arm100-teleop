@@ -12,7 +12,7 @@ del repositorio.
 
 | Carpeta | Contenido |
 |---|---|
-| `imprimir/` | STL listos para el laminador (milímetros) |
+| `imprimir/` | STL en milímetros: piezas de la estación; `ef_mar_v3/`, `soportes/` y `anteriores/` |
 | `step/` | El acople ACR-J5 en STEP, para Fusion, FreeCAD u Onshape |
 | `planos/` | Plano general y planos F01–F15 de las piezas hechas a mano; vistas de la estación en PNG |
 | `acople_cr/` | Parámetros, masas y comprobaciones del ACR-J5 (`acople_cr.json`) y dos imágenes |
@@ -53,6 +53,49 @@ Windows abierta).
 | Archivo | Masa | Cuándo |
 |---|---|---|
 | `imprimir/Soporte_C270.stl` | 14,5 g | Sólo con la opción «segunda webcam en el perfil». Con el celular en trípode no hace falta |
+
+### Efector EF-MAR v3 (alternativa al soporte Sharpie)
+
+Efector de marcado con carro de resorte y microinterruptor Omron D2F (S4) que avisa cuando la punta toca. Se
+usa en lugar del soporte Sharpie. Detalles y lista de compras en `cad/efectores/EF-MAR.md` (fuera del
+repositorio) y en [docs/22](../../docs/22-estacion-soldadura.md). PETG o ABS, boquilla de 0,4 mm,
+4 perímetros, 40 % de relleno.
+
+| Archivo (`imprimir/ef_mar_v3/`) | Volumen | Orientación | Soportes |
+|---|---|---|---|
+| `EF-MAR_v3_base.stl` | 19,1 cm³ | Cara delantera sobre la cama | Sí, bajo la placa del acople |
+| `EF-MAR_v3_carro.stl` | 13,3 cm³ | Cara delantera sobre la cama | No (sólo puentes cortos) |
+| `EF-MAR_v3_soporte_S4.stl` | 1,0 cm³ | Placa del D2F sobre la cama | No |
+| `EF-MAR_leva_S4.stl` | 0,2 cm³ | Plana | No |
+| `EF-MAR_perilla_x2.stl` | 0,3 cm³ | Plana; se imprimen **2** | No |
+| `EF-MAR_galga_saliente.stl` | 4,7 cm³ | De pie | No. Es una herramienta para ajustar el saliente; no va en el brazo |
+
+### Soportes de sensores y servos (diseño anterior de la celda)
+
+En la estación actual estos soportes se hacen a mano con bajalenguas (planos F02–F08). Los STL quedan por si se
+prefiere imprimirlos.
+
+| Archivo (`imprimir/soportes/`) | Para qué | Volumen | Caja (mm) |
+|---|---|---|---|
+| `Soporte_LJ12A3.stl` | Sensor inductivo M12 LJ12A3-4-Z/BX | 4,3 cm³ | 26 × 28 × 24 |
+| `Soporte_E18-D80NK.stl` | Sensor infrarrojo E18-D80NK | 17,2 cm³ | 40 × 87 × 26 |
+| `Soporte_SG90.stl` | Servo SG90 (tope, sujetador o desviador) | 7,4 cm³ | 26 × 32 × 40 |
+
+### Versiones anteriores
+
+Quedan como registro; no hacen falta para armar la estación. `imprimir/anteriores/`:
+
+| Archivo | Qué es |
+|---|---|
+| `EF-MAR_v2/` (6 STL) | EF-MAR v2: base, carro, leva y tres variantes del soporte del D2F. La v3 la reemplaza |
+| `EF-MAR_v1.stl`, `EF-MAR_v0.stl` | Primeras versiones del efector de marcado |
+| `EF-SOL_v0.stl` | Efector de soldadura con cautín Pinecil |
+| `EF-PIN_v0.stl` | Efector de pintura |
+| `cupon_interfaz_mordaza.stl` | Cupón para probar el ajuste en las orejas de la mordaza antes de imprimir un efector |
+| `descartadas/` | Cuna y base de la webcam con bisagra, y pinza del endoscopio. Se descartaron (la cámara quedaba sin dónde fijarse; el endoscopio se cambió por la webcam) |
+
+**Todos los STL de efectores** (EF-MAR, EF-SOL, EF-PIN, cupón) están en el sistema de la pinza o de la pieza:
+hay que orientarlos en el laminador antes de imprimir. Ninguno se ha impreso todavía.
 
 ## Piezas hechas a mano
 
