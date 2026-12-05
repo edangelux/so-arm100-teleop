@@ -2,7 +2,9 @@
 // universidad (la misma de RobotStudio), con dos cámaras, sensores de 24 V, visión, una red
 // neuronal para la inspección y un RAPID generado por placa. Corre en el robot virtual.
 import * as THREE from 'three';
-import { el, aviso } from '../ui.js';
+import { el, aviso, confirmar } from '../ui.js';
+import { Ejecutor } from '../programa/ejecutor.js';
+import { generarProgramaReal, ejecutarProgramaReal, generarProgramaEspera } from '../estacion/puente_real.js';
 import { MundoEstacion } from '../estacion/mundo.js';
 import { Proceso, CLASES_MARCADO } from '../estacion/proceso.js';
 import { CLASES } from '../estacion/soldadura.js';
@@ -19,6 +21,9 @@ const seccion = {
     this.app = app;
     this.mundo = new MundoEstacion(app.escena);
     this.proceso = new Proceso(app, this.mundo);
+    this.ejecutorReal = new Ejecutor(app.cadena, app.modelo.poses);
+    this.autoReal = false;
+    this.proceso.alPlacaLista = (placa, uniones, ok) => this.repetirPlacaAutomatica(placa, uniones, ok);
     const anterior = app.escena.alCuadro;
     app.escena.alCuadro = (dt) => { anterior?.(dt); this.mundo.cuadro(dt); };
     this.construir(nodo);
@@ -31,7 +36,84 @@ const seccion = {
     p.on('contacto', (d) => { this.ultimoContacto = d; });
     setInterval(() => { if (this.visible) this.pintarSenales(); }, 200);
   },
+  async repetirEnBrazo() {
+    const uniones = this.proceso.uniones;
+    if (!uniones || !uniones.length) return aviso('Corra al menos una placa antes de repetir en el brazo real.', 'mal');
+    const d = this.app.diagnosticoBrazo();
+    if (!d.listo) return aviso(d.motivo, 'mal');
+    if (this.app.estado.sesion.modo === 'sim') return aviso('La sesión está en modo Sim: cámbiela a Real o Ambos para mover el brazo físico.', 'mal');
+    const titulo = `placa ${this.proceso.placa?.id ?? '?'}`;
+    const texto = generarProgramaReal(uniones, { tiempo: 1.5, titulo });
+    this.rapid.textContent = texto;
+    this.rapidTitulo.textContent = 'RAPID generado · repetición en el brazo real';
+    const ok = await confirmar('Repetir en el brazo real',
+      `El brazo físico va a visitar y bajar sobre los ${uniones.length} puntos que calculó la Estación. Entre cada punto se resincroniza con la postura real antes de seguir. Verifique que la zona esté despejada y tenga a mano la fuente. ¿Continuar?`,
+      { aceptar: 'Ejecutar' });
+    if (!ok) return;
+    await this.repetirUniones(uniones, titulo);
+  },
 
+  // Activa o desactiva la repetición automática: si está activada, cada placa que la Estación
+  // termine en el ciclo automático se repite sola en el brazo real (repetirPlacaAutomatica), y el
+  // ciclo automático espera a que termine antes de pasar a la siguiente placa.
+  async alternarAutoReal() {
+    if (!this.autoReal) {
+      const ok = await confirmar('Repetir automáticamente en el brazo real',
+        'Cada placa que la Estación termine en el ciclo automático se repetirá sola en el brazo físico, sin pedir confirmación en cada placa. El ciclo automático espera a que el brazo termine antes de pasar a la siguiente. Verifique que la zona esté despejada y tenga a mano la fuente. ¿Activar?',
+        { aceptar: 'Activar' });
+      if (!ok) return;
+      this.autoReal = true;
+    } else {
+      this.autoReal = false;
+    }
+    this.bAutoReal.classList.toggle('activo', this.autoReal);
+    this.bAutoReal.textContent = this.autoReal ? 'Repetición automática: ACTIVADA (clic para desactivar)' : 'Repetir automáticamente en el brazo real';
+  },
+
+  // Llamado por Proceso al terminar de marcar/soldar cada placa, sólo si autoReal está activado.
+  // No lanza error: si el brazo no está listo, se avisa y se sigue con la simulación.
+  async repetirPlacaAutomatica(placa, uniones, ok) {
+    if (!this.autoReal || !uniones?.length) return;
+    const d = this.app.diagnosticoBrazo();
+    if (!d.listo) { this.escribir(`Repetición automática omitida (placa ${placa.id}): ${d.motivo}`, 'l-aviso'); return; }
+    if (this.app.estado.sesion.modo === 'sim') { this.escribir(`Repetición automática omitida (placa ${placa.id}): la sesión está en modo Sim.`, 'l-aviso'); return; }
+    const titulo = `placa ${placa.id}`;
+    this.rapid.textContent = generarProgramaReal(uniones, { tiempo: 1.5, titulo });
+    this.rapidTitulo.textContent = `RAPID generado · repetición automática ${titulo}`;
+    await this.repetirUniones(uniones, titulo);
+  },
+
+  // Repite un conjunto de uniones en el brazo real, punto por punto, resincronizando con la
+  // postura real antes de cada uno. Usado tanto por el botón manual como por la repetición automática.
+  async repetirUniones(uniones, titulo) {
+    this.bRepetir.disabled = true;
+    let hechos = 0;
+    const omitidos = [];
+    try {
+      for (const u of uniones) {
+        const textoU = generarProgramaReal([u], { tiempo: 1.5, titulo: `${titulo} · punto ${u.k}` });
+        try {
+          await ejecutarProgramaReal(this.app, this.ejecutorReal, textoU, { override: 0.7, onLog: (t) => this.escribir(t, '') });
+          hechos++;
+        } catch (e) {
+          omitidos.push(u.k);
+          this.escribir(`Punto ${u.k} omitido: ${e.message}`, '');
+        }
+      }
+      try {
+        await ejecutarProgramaReal(this.app, this.ejecutorReal, generarProgramaEspera(), { override: 0.5, onLog: (t) => this.escribir(t, '') });
+      } catch (e) {
+        this.escribir(`No volvió a la posición inicial: ${e.message}`, '');
+      }
+      if (omitidos.length) {
+        aviso(`${titulo}: ${hechos} de ${uniones.length} puntos. Omitidos: ${omitidos.join(', ')}.`, hechos ? 'ok' : 'mal');
+      } else {
+        aviso(`${titulo}: el brazo repitió todos los puntos.`, 'ok');
+      }
+    } finally {
+      this.bRepetir.disabled = false;
+    }
+  },
   alMostrar() {
     this.visible = true;
     document.body.classList.add('panel-ancho');
@@ -69,6 +151,8 @@ const seccion = {
     this.bTerminar = b('Terminar ciclo', () => this.proceso.terminarCiclo());
     this.bParo = b('PARO DE EMERGENCIA', () => this.proceso.pararEmergencia(), 'peligro');
     this.bRearmar = b('Rearmar', () => this.proceso.rearmar());
+    this.bRepetir = b('Repetir en el brazo real', () => this.repetirEnBrazo(), 'primario');
+    this.bAutoReal = b('Repetir automáticamente en el brazo real', () => this.alternarAutoReal(), 'primario');
     this.bCortina = b('Cortar la barrera S3 (entra el operador)', () => this.mundo.abrirCortina(!this.mundo.cortinaAbierta));
     this.bVista = b('Ver el puesto de cerca', () => {
       this.cerca = !this.cerca;
@@ -120,6 +204,12 @@ const seccion = {
       el('div', { class: 'tarjeta' }, el('h3', {}, 'Inteligencia artificial'), this.ia),
       el('div', { class: 'tarjeta' }, this.rapidTitulo, el('div', { class: 'fila' }, b('Copiar RAPID', () => navigator.clipboard?.writeText(this.rapid.textContent).then(() => aviso('RAPID copiado: péguelo en Programar.')), 'pequeno')), this.rapid),
       el('div', { class: 'tarjeta' }, el('h3', {}, 'Registro'), this.consola),
+      el('div', { class: 'tarjeta' },
+        el('h3', {}, 'Repetir en el brazo real'),
+        el('p', { class: 'nota' }, 'Toma las posiciones de la última placa procesada (ya corregidas por la cámara externa y la webcam de muñeca) y las repite con el brazo físico, bajando a la altura exacta que calculó la Estación.'),
+        el('div', { class: 'fila', style: 'margin-top:8px' }, this.bRepetir),
+        el('p', { class: 'nota' }, 'Con el botón de abajo, cada placa que la Estación termine en el ciclo automático se repite sola, sin tener que pulsar nada: el ciclo espera a que el brazo termine antes de seguir con la próxima.'),
+        el('div', { class: 'fila', style: 'margin-top:8px' }, this.bAutoReal)),
     );
   },
 
