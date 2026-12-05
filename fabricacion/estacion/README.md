@@ -13,7 +13,7 @@ del repositorio.
 | Carpeta | Contenido |
 |---|---|
 | `imprimir/` | STL en milímetros: piezas de la estación; `ef_mar_v3/`, `soportes/` y `anteriores/` |
-| `step/` | El acople ACR-J5 en STEP, para Fusion, FreeCAD u Onshape |
+| `step/` | En STEP, para Fusion, FreeCAD u Onshape: la estación completa (`Estacion_marcado_completa.step`, 16,5 MB: mesa, MDF, banda, sensores, servos, soportes, rampa, cajas, robot con el soporte Sharpie) y el acople ACR-J5 |
 | `planos/` | Plano general y planos F01–F15 de las piezas hechas a mano; vistas de la estación en PNG |
 | `acople_cr/` | Parámetros, masas y comprobaciones del ACR-J5 (`acople_cr.json`) y dos imágenes |
 | `piezas_estacion.json` | Lista de piezas: compradas (C01–C16) y fabricadas (F01–F15) |
@@ -26,7 +26,8 @@ Hay dos maneras de llevar la webcam en la muñeca. Se usa **una** de las dos.
 
 | Opción | Archivo | Material y masa | Cómo se imprime |
 |---|---|---|---|
-| **A. Escuadra** sobre el soporte Sharpie que ya existe | `imprimir/Escuadra_webcam_J5.stl` | ABS o PETG, 11,5 g | De costado, **sin soportes**, pared mínima 2,2 mm, 60–90 min *[estimado]* |
+| A. Soporte Sharpie en J5 (la pieza de Eddy, sin modificar) | `imprimir/Soporte_Sharpie_J5.stl` | PETG, 33,7 cm³, 60 × 40 × 30 mm | Ya existe impreso; el STL queda por si hay que repetirlo. Se apoya sobre su cara plana grande |
+| **A. Escuadra** sobre el soporte Sharpie | `imprimir/Escuadra_webcam_J5.stl` | ABS o PETG, 11,5 g | De costado, **sin soportes**, pared mínima 2,2 mm, 60–90 min *[estimado]* |
 | **B. Acople ACR-J5** (cambio rápido): base con la cuna de la webcam | `imprimir/ACR-J5_base.stl` | PETG, 27,1 g (28,4 cm³) | Ver la nota de orientación abajo |
 | B. Porta-herramienta Sharpie del ACR-J5 | `imprimir/ACR-J5_porta_sharpie.stl` | PETG, 12,2 g (12,8 cm³) | Ver la nota de orientación abajo |
 
@@ -38,6 +39,10 @@ para que el marcador no roce la muñeca.
 **Opción B (ACR-J5).** La base queda fija en J5 con la webcam atornillada; el porta-Sharpie se cambia con
 2 pasadores de acero Ø3 × 10, un inserto térmico M3 y un tornillo M3 moleteado. El marcador (Ø12,3) se aprieta
 con un prisionero M3. En CAD el marcador no toca la muñeca con J5 entre −35° y +35°.
+
+En la aplicación (pestaña Estación, efector «Acople de cambio rápido ACR-J5») la base se ve naranja, con la
+cuna de la webcam en la punta del brazo, y el porta-Sharpie se ve azul. Son estos dos STL, idénticos a los de
+`app/web/modelos/estacion/acople_cr_*.stl`. Imagen: `acople_cr/acople_cr_montado.png`.
 
 **Orientación del ACR-J5.** Los dos STL del acople están en el sistema de la pinza, no apoyados sobre la cama.
 Hay que girarlos en el laminador para dejar la cara plana más grande abajo y revisar los voladizos antes de
@@ -91,7 +96,9 @@ Quedan como registro; no hacen falta para armar la estación. `imprimir/anterior
 | `EF-MAR_v1.stl`, `EF-MAR_v0.stl` | Primeras versiones del efector de marcado |
 | `EF-SOL_v0.stl` | Efector de soldadura con cautín Pinecil |
 | `EF-PIN_v0.stl` | Efector de pintura |
+| `Separador_Sharpie_corregido.stl` | Separador de la variante «Sharpie corregido» (agujeros girados 45°), que quedó sólo como comparación |
 | `cupon_interfaz_mordaza.stl` | Cupón para probar el ajuste en las orejas de la mordaza antes de imprimir un efector |
+| `estacion_impresa/` | Dedo del tope, palanca del sujetador, rampa de salida y compuerta del desviador en versión impresa. La estación actual los hace a mano (planos F07, F09, F10 y F11) |
 | `descartadas/` | Cuna y base de la webcam con bisagra, y pinza del endoscopio. Se descartaron (la cámara quedaba sin dónde fijarse; el endoscopio se cambió por la webcam) |
 
 **Todos los STL de efectores** (EF-MAR, EF-SOL, EF-PIN, cupón) están en el sistema de la pinza o de la pieza:
