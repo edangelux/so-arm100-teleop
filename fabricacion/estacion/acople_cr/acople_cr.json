@@ -1,0 +1,188 @@
+{
+ "parametros": {
+  "cara_horn": -1.0,
+  "reborde": -2.5,
+  "r_tornillos": 7.0,
+  "holgura_reborde": 1.0,
+  "tetón": 6.5,
+  "espesor_base": 6.5,
+  "agujero_m3": 3.4,
+  "cabeza_m3": 6.2,
+  "prof_cabeza": 3.0,
+  "agujero_central": 8.0,
+  "x_min": -44.0,
+  "x_max": 14.0,
+  "z_semi": 14.0,
+  "radio_esquina": 4.0,
+  "pasadores": [
+   [
+    -14.0,
+    10.0
+   ],
+   [
+    -14.0,
+    -10.0
+   ]
+  ],
+  "d_pasador": 3.0,
+  "d_pasador_base": 2.9,
+  "d_pasador_herr": 3.1,
+  "largo_ojal": 5.0,
+  "tornillo": [
+   9.0,
+   0.0
+  ],
+  "d_inserto": 4.0,
+  "prof_inserto": 6.0,
+  "espesor_herr": 5.0,
+  "eje_marcador": [
+   -27.4,
+   0.0
+  ],
+  "d_marcador": 12.3,
+  "holgura_marcador": 0.3,
+  "pared_abrazadera": 4.0,
+  "largo_abrazadera": 25.0,
+  "y_punta": -56.0,
+  "nariz": 13.0,
+  "fieltro": 3.0,
+  "largo_marcador": 136.0,
+  "webcam": [
+   70.0,
+   24.0,
+   22.0
+  ],
+  "lente": [
+   -60.0,
+   -42.0,
+   0.0
+  ],
+  "mira": [
+   -27.4,
+   -81.0,
+   0.0
+  ],
+  "pared_cuna": 3.0,
+  "holgura_cuna": 0.4,
+  "densidad_petg": 0.00127,
+  "relleno": 0.75
+ },
+ "y_cara_exterior_base": -10.0,
+ "y_fin_abrazadera": -40.0,
+ "piezas": {
+  "ACR-J5_base": {
+   "volumen_cm3": 28.42,
+   "masa_g": 27.1,
+   "cdm_mm": [
+    -52.13,
+    -19.35,
+    -2.57
+   ],
+   "estanca": true,
+   "limites_mm": [
+    [
+     -88.11,
+     -48.81,
+     -38.4
+    ],
+    [
+     14.0,
+     -1.0,
+     35.4
+    ]
+   ]
+  },
+  "ACR-J5_porta_sharpie": {
+   "volumen_cm3": 12.83,
+   "masa_g": 12.2,
+   "cdm_mm": [
+    -19.52,
+    -18.99,
+    0.02
+   ],
+   "estanca": true,
+   "limites_mm": [
+    [
+     -44.0,
+     -40.0,
+     -14.0
+    ],
+    [
+     14.0,
+     -10.0,
+     14.0
+    ]
+   ]
+  }
+ },
+ "choques_mm3": {
+  "ACR-J5_base · muñeca": 0.0,
+  "ACR-J5_porta_sharpie · muñeca": 0.0,
+  "marcador · muñeca": 0.0,
+  "webcam · muñeca": 0.0,
+  "webcam · marcador": 0.0,
+  "webcam · ACR-J5_porta_sharpie": 0.0,
+  "marcador · ACR-J5_base": 0.0,
+  "ACR-J5_base · ACR-J5_porta_sharpie": 0.0
+ },
+ "holgura_muneca_mm": {
+  "ACR-J5_base": 2.02,
+  "ACR-J5_porta_sharpie": 7.5,
+  "marcador": 5.26
+ },
+ "app": {
+  "punta": [
+   -27.4,
+   -56.0,
+   0.0
+  ],
+  "eje": [
+   0,
+   -1,
+   0
+  ],
+  "camara": {
+   "posF": [
+    -60.0,
+    -42.0,
+    0.0
+   ],
+   "miraF": [
+    -27.4,
+    -81.0,
+    0.0
+   ],
+   "lado": [
+    0,
+    0,
+    1
+   ]
+  },
+  "carga": [
+   {
+    "m": 0.0271,
+    "c": [
+     -52.13,
+     -19.35,
+     -2.57
+    ]
+   },
+   {
+    "m": 0.0122,
+    "c": [
+     -19.52,
+     -18.99,
+     0.02
+    ]
+   },
+   {
+    "m": 0.01,
+    "c": [
+     -27.4,
+     -20.0,
+     0.0
+    ]
+   }
+  ]
+ }
+}

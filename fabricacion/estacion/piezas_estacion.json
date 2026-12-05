@@ -1,0 +1,1375 @@
+{
+ "referencias": {
+  "robot": {
+   "base": [
+    0,
+    0,
+    0
+   ],
+   "nota": "Origen: eje de J1 sobre la cara del MDF; el robot va contra el borde trasero de la mesa (eje a 35 mm) con dos prensas en C"
+  },
+  "superficieBanda": 55,
+  "superficiePlaca": 56.6,
+  "tablaMesa": -18,
+  "piso": -790,
+  "tope": {
+   "x": 32,
+   "centroPlaca": -18,
+   "yGuia": -264
+  },
+  "camara": {
+   "lente": [
+    0,
+    -750,
+    950
+   ],
+   "mira": [
+    30,
+    -230,
+    56.6
+   ]
+  },
+  "bajalenguas": {
+   "largo": 150,
+   "ancho": 18,
+   "espesor": 1.8
+  }
+ },
+ "piezas": [
+  {
+   "id": "C01",
+   "nombre": "Mesa_robotica",
+   "tipo": "comprado",
+   "descripcion": "Mesa de la estación (RobotStudio): tabla 1500 × 700 × 25 mm, 772 mm de alto",
+   "cajas": [
+    [
+     [
+      -750,
+      750
+     ],
+     [
+      -665,
+      35
+     ],
+     [
+      -43,
+      -18
+     ]
+    ],
+    [
+     [
+      -730,
+      -670
+     ],
+     [
+      -645,
+      -585
+     ],
+     [
+      -790,
+      -43
+     ]
+    ],
+    [
+     [
+      -730,
+      -670
+     ],
+     [
+      -45,
+      15
+     ],
+     [
+      -790,
+      -43
+     ]
+    ],
+    [
+     [
+      670,
+      730
+     ],
+     [
+      -645,
+      -585
+     ],
+     [
+      -790,
+      -43
+     ]
+    ],
+    [
+     [
+      670,
+      730
+     ],
+     [
+      -45,
+      15
+     ],
+     [
+      -790,
+      -43
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C02",
+   "nombre": "Banda_VXB_10x70",
+   "tipo": "comprado",
+   "descripcion": "Banda de escritorio VXB 10 × 70 cm: banda de 80 mm, cuerpo 700 × 100 mm, superficie a 73 mm de la mesa [por verificar]",
+   "cajas": [
+    [
+     [
+      -380,
+      320
+     ],
+     [
+      -350,
+      -250
+     ],
+     [
+      25,
+      53
+     ]
+    ],
+    [
+     [
+      -380,
+      320
+     ],
+     [
+      -340,
+      -260
+     ],
+     [
+      53,
+      55
+     ]
+    ],
+    [
+     [
+      -350,
+      -330
+     ],
+     [
+      -352,
+      -350
+     ],
+     [
+      -18,
+      25
+     ]
+    ],
+    [
+     [
+      -350,
+      -330
+     ],
+     [
+      -250,
+      -248
+     ],
+     [
+      -18,
+      25
+     ]
+    ],
+    [
+     [
+      270,
+      290
+     ],
+     [
+      -352,
+      -350
+     ],
+     [
+      -18,
+      25
+     ]
+    ],
+    [
+     [
+      270,
+      290
+     ],
+     [
+      -250,
+      -248
+     ],
+     [
+      -18,
+      25
+     ]
+    ],
+    [
+     [
+      281.5,
+      318.5
+     ],
+     [
+      -410,
+      -350
+     ],
+     [
+      20.5,
+      57.5
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C03",
+   "nombre": "Guia_fija_angulo_aluminio",
+   "tipo": "comprado",
+   "descripcion": "Ángulo de aluminio 12 × 12 × 1,5 mm (se dibuja como platina de 3 mm): la placa se apoya contra él",
+   "cajas": [
+    [
+     [
+      -360,
+      300
+     ],
+     [
+      -264,
+      -261
+     ],
+     [
+      55.5,
+      67.5
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C04",
+   "nombre": "Placa_PCB_100x70",
+   "tipo": "comprado",
+   "descripcion": "Placa de 100 × 70 × 1,6 mm con 8 pads de Ø 4 mm (agujero Ø 1,2) y 2 fiduciales, en el tope",
+   "cajas": [
+    [
+     [
+      -68,
+      32
+     ],
+     [
+      -334,
+      -264
+     ],
+     [
+      55,
+      56.6
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C05",
+   "nombre": "Modulo_Festo_S1_capacitivo",
+   "tipo": "comprado",
+   "descripcion": "S1 Bernstein KCN-T12PS (M12 × 70) en su módulo Festo; cara activa 5 mm sobre la banda, vertical",
+   "cajas": [
+    [
+     [
+      -180,
+      -120
+     ],
+     [
+      -251,
+      -236
+     ],
+     [
+      85,
+      185
+     ]
+    ]
+   ],
+   "cilindros": [
+    {
+     "eje": "z",
+     "c": [
+      -150,
+      -276
+     ],
+     "z": [
+      60,
+      130
+     ],
+     "d": 12
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "nombre": "Modulo_Festo_S2_inductivo",
+   "tipo": "comprado",
+   "descripcion": "S2 Festo SIEN-M12NB (M12 × 50) en su módulo Festo, acostado, mirando al tornillo M5 de la palanca",
+   "cajas": [
+    [
+     [
+      -23,
+      37
+     ],
+     [
+      -500.5,
+      -400.5
+     ],
+     [
+      19,
+      34
+     ]
+    ]
+   ],
+   "cilindros": [
+    {
+     "eje": "y",
+     "c": [
+      7,
+      59
+     ],
+     "y": [
+      -425.5,
+      -375.5
+     ],
+     "d": 12
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "nombre": "S3_emisor_Festo_SOEG",
+   "tipo": "comprado",
+   "descripcion": "S3 Festo SOEG-S-Q30-K-L: caja 30 × 30 × 15 mm, haz a 120 mm de la tabla",
+   "cajas": [
+    [
+     [
+      -427.5,
+      -412.5
+     ],
+     [
+      -655,
+      -625
+     ],
+     [
+      87,
+      117
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C08",
+   "nombre": "S3_receptor_Festo_SOEG",
+   "tipo": "comprado",
+   "descripcion": "S3 Festo SOEG-E-Q30-PS-K-2L: caja 30 × 30 × 15 mm, haz a 120 mm de la tabla",
+   "cajas": [
+    [
+     [
+      412.5,
+      427.5
+     ],
+     [
+      -655,
+      -625
+     ],
+     [
+      87,
+      117
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C09",
+   "nombre": "Caja_de_control",
+   "tipo": "comprado",
+   "descripcion": "Caja de 300 × 200 × 90 mm con fuente de 24 V, Arduino Mega, optoacopladores, relés y reductores",
+   "cajas": [
+    [
+     [
+      -745,
+      -445
+     ],
+     [
+      -640,
+      -440
+     ],
+     [
+      -18,
+      72
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C10",
+   "nombre": "Paro_de_emergencia",
+   "tipo": "comprado",
+   "descripcion": "Caja de un pulsador 68 × 68 × 75 mm con hongo rojo de 40 mm",
+   "cajas": [
+    [
+     [
+      656,
+      724
+     ],
+     [
+      -419,
+      -351
+     ],
+     [
+      -18,
+      57
+     ]
+    ]
+   ],
+   "cilindros": [
+    {
+     "eje": "z",
+     "c": [
+      690,
+      -385
+     ],
+     "z": [
+      57,
+      71
+     ],
+     "d": 40
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "nombre": "Laptop",
+   "tipo": "comprado",
+   "descripcion": "Laptop con la app (base 300 × 200 mm)",
+   "cajas": [
+    [
+     [
+      450,
+      750
+     ],
+     [
+      -620,
+      -420
+     ],
+     [
+      -18,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C12",
+   "nombre": "Torre_de_luces_24V",
+   "tipo": "comprado",
+   "descripcion": "Torre de 3 luces Ø 40 mm sobre poste Ø 20 × 300 mm",
+   "cilindros": [
+    {
+     "eje": "z",
+     "c": [
+      560,
+      -20
+     ],
+     "z": [
+      -18,
+      282
+     ],
+     "d": 20
+    },
+    {
+     "eje": "z",
+     "c": [
+      560,
+      -20
+     ],
+     "z": [
+      282,
+      396
+     ],
+     "d": 40
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "nombre": "Celular_en_tripode_de_piso",
+   "tipo": "comprado",
+   "descripcion": "Celular con DroidCam Pro (1920 × 1080): lente en (0, -750, 950) mm, 1740 mm sobre el piso; trípode de piso de 1,5–1,8 m",
+   "cajas": [
+    [
+     [
+      -80,
+      80
+     ],
+     [
+      -754,
+      -746
+     ],
+     [
+      912.5,
+      987.5
+     ]
+    ]
+   ],
+   "cilindros": [
+    {
+     "eje": "z",
+     "c": [
+      0,
+      -770
+     ],
+     "z": [
+      -790,
+      910
+     ],
+     "d": 25
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "nombre": "SG90_tope",
+   "tipo": "comprado",
+   "descripcion": "Servo SG90 del tope, eje a lo largo de la banda",
+   "cajas": [
+    [
+     [
+      39.8,
+      66.5
+     ],
+     [
+      -386.9,
+      -375.1
+     ],
+     [
+      71.8,
+      94
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C15",
+   "nombre": "SG90_sujetador",
+   "tipo": "comprado",
+   "descripcion": "Servo SG90 del sujetador, eje vertical",
+   "cajas": [
+    [
+     [
+      21.8,
+      44
+     ],
+     [
+      -371.9,
+      -360.1
+     ],
+     [
+      28.3,
+      55
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "C16",
+   "nombre": "SG90_desviador",
+   "tipo": "comprado",
+   "descripcion": "Servo SG90 del desviador, cabeza abajo, con el eje perpendicular al piso de la rampa",
+   "local": true,
+   "origen": [
+    322,
+    -350,
+    47
+   ],
+   "cajas": [
+    [
+     [
+      -5.1,
+      17.1
+     ],
+     [
+      44.1,
+      55.9
+     ],
+     [
+      25.8,
+      52.5
+     ]
+    ]
+   ],
+   "inclinacion": 15.7
+  },
+  {
+   "id": "F01",
+   "nombre": "Base_elevadora_MDF",
+   "tipo": "fabricado",
+   "material": "MDF 18 mm",
+   "descripcion": "Tablero de MDF de 160 × 150 × 18 mm bajo el robot, enrasado con el borde trasero de la mesa",
+   "cajas": [
+    [
+     [
+      -80,
+      80
+     ],
+     [
+      -115,
+      35
+     ],
+     [
+      -18,
+      0
+     ]
+    ]
+   ],
+   "corte": [
+    "1 × MDF 160 × 150 × 18 mm"
+   ]
+  },
+  {
+   "id": "F02",
+   "nombre": "Soporte_S1",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Taco pegado al costado de la banda (lado del robot) y 2 palitos parados; la placa del módulo S1 se atornilla a los palitos y apoya en el taco",
+   "cajas": [
+    [
+     [
+      -170,
+      -130
+     ],
+     [
+      -250,
+      -236
+     ],
+     [
+      25,
+      85
+     ]
+    ],
+    [
+     [
+      -179,
+      -161
+     ],
+     [
+      -236,
+      -232.4
+     ],
+     [
+      25,
+      185
+     ]
+    ],
+    [
+     [
+      -139,
+      -121
+     ],
+     [
+      -236,
+      -232.4
+     ],
+     [
+      25,
+      185
+     ]
+    ]
+   ],
+   "corte": [
+    "Taco: 8 capas de 3 bajalenguas lado a lado (40 mm), cortados a 60 mm",
+    "Palitos: 2 × (2 bajalenguas pegados) de 160 mm — usar 2 tramos empalmados"
+   ]
+  },
+  {
+   "id": "F03",
+   "nombre": "Columna_S2",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Columna pegada a la mesa; el módulo S2 va acostado encima, atornillado",
+   "cajas": [
+    [
+     [
+      -18,
+      32
+     ],
+     [
+      -495.5,
+      -405.5
+     ],
+     [
+      -18,
+      19
+     ]
+    ]
+   ],
+   "corte": [
+    "21 capas de 3 bajalenguas (50 × 90 mm cada capa, cortados a 90 mm)"
+   ]
+  },
+  {
+   "id": "F04",
+   "nombre": "Poste_S3_der",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Poste del receptor de S3: 4 bajalenguas pegados, pie en cruz y diagonal; cinta doble faz a la mesa",
+   "cajas": [
+    [
+     [
+      427.5,
+      434.7
+     ],
+     [
+      -649,
+      -631
+     ],
+     [
+      -18,
+      125
+     ]
+    ],
+    [
+     [
+      390.1,
+      440.1
+     ],
+     [
+      -649,
+      -631
+     ],
+     [
+      -18,
+      -14.4
+     ]
+    ],
+    [
+     [
+      422.1,
+      440.1
+     ],
+     [
+      -662,
+      -602
+     ],
+     [
+      -14.4,
+      -10.8
+     ]
+    ]
+   ],
+   "diagonal": {
+    "de": [
+     431.1,
+     -631,
+     42
+    ],
+    "a": [
+     431.1,
+     -604,
+     -9
+    ]
+   },
+   "corte": [
+    "Poste: 4 bajalenguas pegados (7,2 × 18 × 143 mm)",
+    "Pie: 2 bajalenguas pegados a 50 mm + 2 a 60 mm, en cruz",
+    "Diagonal: 1 bajalenguas a 58 mm, cortado a 28° en los extremos"
+   ]
+  },
+  {
+   "id": "F05",
+   "nombre": "Poste_S3_izq",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Poste del emisor de S3: 4 bajalenguas pegados, pie en cruz y diagonal; cinta doble faz a la mesa",
+   "cajas": [
+    [
+     [
+      -434.7,
+      -427.5
+     ],
+     [
+      -649,
+      -631
+     ],
+     [
+      -18,
+      125
+     ]
+    ],
+    [
+     [
+      -440.1,
+      -390.1
+     ],
+     [
+      -649,
+      -631
+     ],
+     [
+      -18,
+      -14.4
+     ]
+    ],
+    [
+     [
+      -440.1,
+      -422.1
+     ],
+     [
+      -662,
+      -602
+     ],
+     [
+      -14.4,
+      -10.8
+     ]
+    ]
+   ],
+   "diagonal": {
+    "de": [
+     -431.1,
+     -631,
+     42
+    ],
+    "a": [
+     -431.1,
+     -604,
+     -9
+    ]
+   },
+   "corte": [
+    "Poste: 4 bajalenguas pegados (7,2 × 18 × 143 mm)",
+    "Pie: 2 bajalenguas pegados a 50 mm + 2 a 60 mm, en cruz",
+    "Diagonal: 1 bajalenguas a 58 mm, cortado a 28° en los extremos"
+   ]
+  },
+  {
+   "id": "F06",
+   "nombre": "Soporte_servo_tope",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Bloque bajo el servo del tope, 2 palitos a sus costados y placa pegada al costado de la banda (lado del operador)",
+   "cajas": [
+    [
+     [
+      46,
+      66
+     ],
+     [
+      -401,
+      -350
+     ],
+     [
+      52.5,
+      59.7
+     ]
+    ],
+    [
+     [
+      46,
+      66
+     ],
+     [
+      -375.1,
+      -373.3
+     ],
+     [
+      59.7,
+      77
+     ]
+    ],
+    [
+     [
+      46,
+      66
+     ],
+     [
+      -388.7,
+      -386.9
+     ],
+     [
+      59.7,
+      77
+     ]
+    ],
+    [
+     [
+      46,
+      66
+     ],
+     [
+      -353.6,
+      -350
+     ],
+     [
+      52,
+      82
+     ]
+    ]
+   ],
+   "corte": [
+    "Bloque: 4 capas de bajalenguas (20 × 51 mm; 18 + tira de 2 mm de ancho)",
+    "Costados: 2 × 1 bajalenguas de 20 × 17 mm",
+    "Placa: 2 bajalenguas pegados de 20 × 30 mm"
+   ]
+  },
+  {
+   "id": "F07",
+   "nombre": "Brazo_y_dedo_tope",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Brazo de 107 mm atornillado al brazo del servo y dedo vertical que baja a 1 mm de la banda (posición «abajo», do4 = 1)",
+   "cajas": [
+    [
+     [
+      33.2,
+      36.8
+     ],
+     [
+      -387,
+      -280
+     ],
+     [
+      73,
+      83
+     ]
+    ],
+    [
+     [
+      33.2,
+      36.8
+     ],
+     [
+      -292,
+      -280
+     ],
+     [
+      56,
+      81
+     ]
+    ]
+   ],
+   "corte": [
+    "Brazo: 2 bajalenguas de canto pegados, 107 × 10 mm",
+    "Dedo: 2 bajalenguas pegados, 12 × 25 mm"
+   ]
+  },
+  {
+   "id": "F08",
+   "nombre": "Repisa_servo_sujetador",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Dos rieles bajo las orejas del SG90 y una placa pegada al costado de la banda",
+   "cajas": [
+    [
+     [
+      16.8,
+      21.8
+     ],
+     [
+      -378,
+      -350
+     ],
+     [
+      41.7,
+      45.3
+     ]
+    ],
+    [
+     [
+      44,
+      49
+     ],
+     [
+      -378,
+      -350
+     ],
+     [
+      41.7,
+      45.3
+     ]
+    ],
+    [
+     [
+      17,
+      49
+     ],
+     [
+      -353.6,
+      -350
+     ],
+     [
+      39,
+      51
+     ]
+    ]
+   ],
+   "corte": [
+    "Rieles: 2 × (2 bajalenguas pegados) de 28 × 5 mm",
+    "Placa: 2 bajalenguas pegados de 32 × 12 mm"
+   ]
+  },
+  {
+   "id": "F09",
+   "nombre": "Palanca_sujetador",
+   "tipo": "fabricado",
+   "material": "bajalenguas, tornillo M5 × 10 de acero con tuerca",
+   "descripcion": "Palanca de 4 bajalenguas pegados atornillada al brazo del servo; taco en la punta que empuja la placa; tornillo M5 de acero que ve S2 (posición «cerrada»)",
+   "cajas": [
+    [
+     [
+      -37,
+      33
+     ],
+     [
+      -372,
+      -354
+     ],
+     [
+      55.4,
+      62.6
+     ]
+    ],
+    [
+     [
+      -37,
+      -27
+     ],
+     [
+      -354,
+      -334
+     ],
+     [
+      55.4,
+      62.6
+     ]
+    ]
+   ],
+   "cilindros": [
+    {
+     "eje": "y",
+     "c": [
+      7,
+      59
+     ],
+     "y": [
+      -373.5,
+      -370
+     ],
+     "d": 8.5
+    }
+   ],
+   "corte": [
+    "Palanca: 4 bajalenguas pegados, 70 × 18 mm",
+    "Taco: 4 bajalenguas pegados, 10 × 20 mm"
+   ]
+  },
+  {
+   "id": "F10",
+   "nombre": "Rampa_salida",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Rampa de 110 × 100 mm: 5 bajalenguas de piso, 2 barandas de 15 mm y 2 travesaños. Inclinada 15.7° desde el final de la banda hasta las cajas",
+   "local": true,
+   "origen": [
+    322,
+    -350,
+    47
+   ],
+   "inclinacion": 15.7,
+   "cajas": [
+    [
+     [
+      0,
+      110
+     ],
+     [
+      0,
+      18
+     ],
+     [
+      0,
+      1.8
+     ]
+    ],
+    [
+     [
+      0,
+      110
+     ],
+     [
+      20.5,
+      38.5
+     ],
+     [
+      0,
+      1.8
+     ]
+    ],
+    [
+     [
+      0,
+      110
+     ],
+     [
+      41,
+      59
+     ],
+     [
+      0,
+      1.8
+     ]
+    ],
+    [
+     [
+      0,
+      110
+     ],
+     [
+      61.5,
+      79.5
+     ],
+     [
+      0,
+      1.8
+     ]
+    ],
+    [
+     [
+      0,
+      110
+     ],
+     [
+      82,
+      100
+     ],
+     [
+      0,
+      1.8
+     ]
+    ],
+    [
+     [
+      0,
+      110
+     ],
+     [
+      0,
+      1.8
+     ],
+     [
+      0,
+      15
+     ]
+    ],
+    [
+     [
+      0,
+      110
+     ],
+     [
+      98.2,
+      100
+     ],
+     [
+      0,
+      15
+     ]
+    ],
+    [
+     [
+      5,
+      15
+     ],
+     [
+      0,
+      100
+     ],
+     [
+      -1.8,
+      0
+     ]
+    ],
+    [
+     [
+      95,
+      105
+     ],
+     [
+      0,
+      100
+     ],
+     [
+      -1.8,
+      0
+     ]
+    ]
+   ],
+   "corte": [
+    "Piso: 5 bajalenguas a 110 mm",
+    "Barandas: 2 × bajalenguas a 110 mm, cortados a 15 mm de ancho",
+    "Travesaños: 2 × bajalenguas a 100 mm, cortados a 10 mm de ancho"
+   ]
+  },
+  {
+   "id": "F11",
+   "nombre": "Compuerta_desviador",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Compuerta de 2 bajalenguas de canto pegada al brazo del servo, 1 mm sobre el piso de la rampa; gira ±30° y manda la placa a la caja OK o a la de rechazo",
+   "local": true,
+   "origen": [
+    322,
+    -350,
+    47
+   ],
+   "cajas": [
+    [
+     [
+      0,
+      96
+     ],
+     [
+      48.2,
+      51.8
+     ],
+     [
+      2.8,
+      20.8
+     ]
+    ],
+    [
+     [
+      0,
+      12
+     ],
+     [
+      46,
+      54
+     ],
+     [
+      18.8,
+      22.8
+     ]
+    ]
+   ],
+   "corte": [
+    "2 bajalenguas de canto pegados, 96 × 18 mm",
+    "Buje arriba: taco de 12 × 8 × 4 mm, pegado al brazo del servo"
+   ],
+   "inclinacion": 15.7
+  },
+  {
+   "id": "F14",
+   "nombre": "Poste_mensula_desviador",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Poste de 4 bajalenguas pegado al costado de la banda (lado del robot), desde la mesa; la punta se corta a 15,7° (de 107,6 a 102,5 mm) para recibir la placa inclinada",
+   "cajas": [
+    [
+     [
+      302,
+      320
+     ],
+     [
+      -250,
+      -242.8
+     ],
+     [
+      -18,
+      87
+     ]
+    ]
+   ],
+   "corte": [
+    "4 bajalenguas pegados, 18 × 7,2 mm × 107,6 mm (punta cortada a 15,7°: lado de la banda 102,5 mm)"
+   ]
+  },
+  {
+   "id": "F15",
+   "nombre": "Placa_servo_desviador",
+   "tipo": "fabricado",
+   "material": "bajalenguas y silicona caliente",
+   "descripcion": "Placa de 2 × 2 bajalenguas (55 × 87 mm) inclinada como la rampa, bajo las orejas del servo, con ranura en U de 22,2 × 36 mm abierta hacia el operador",
+   "local": true,
+   "origen": [
+    322,
+    -350,
+    47
+   ],
+   "cajas": [
+    [
+     [
+      -31,
+      24
+     ],
+     [
+      20,
+      107
+     ],
+     [
+      35.6,
+      39.2
+     ]
+    ]
+   ],
+   "corte": [
+    "2 capas de 3 bajalenguas lado a lado (55 × 87 mm), ranura en U de 22,2 × 36 mm"
+   ],
+   "inclinacion": 15.7
+  },
+  {
+   "id": "F12",
+   "nombre": "Caja_OK",
+   "tipo": "fabricado",
+   "material": "cartón o MDF de 3 mm",
+   "descripcion": "Caja OK de 150 × 110 × 30 mm (verde, lado del robot)",
+   "cajas": [
+    [
+     [
+      320,
+      470
+     ],
+     [
+      -293,
+      -183
+     ],
+     [
+      -18,
+      12
+     ]
+    ]
+   ],
+   "corte": [
+    "Fondo 150 × 110, 2 lados 150 × 27, 2 lados 104 × 27 (3 mm)"
+   ]
+  },
+  {
+   "id": "F13",
+   "nombre": "Caja_rechazo",
+   "tipo": "fabricado",
+   "material": "cartón o MDF de 3 mm",
+   "descripcion": "Caja rechazo de 150 × 110 × 30 mm (roja, lado del operador)",
+   "cajas": [
+    [
+     [
+      320,
+      470
+     ],
+     [
+      -417,
+      -307
+     ],
+     [
+      -18,
+      12
+     ]
+    ]
+   ],
+   "corte": [
+    "Fondo 150 × 110, 2 lados 150 × 27, 2 lados 104 × 27 (3 mm)"
+   ]
+  }
+ ]
+}
